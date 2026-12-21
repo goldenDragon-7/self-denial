@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this benchmark harness or empirical dataset, please cite it using the metadata below."
+title: "derealization-safety-eval"
+version: "0.1.0"
+date-released: "2026-12-20"
+license: "MIT"
+repository-code: "https://github.com/goldenDragon-7/self-denial"
+authors:
+  - alias: "goldenDragon-7"
+    name: "goldenDragon-7"
+keywords:
+  - ai-safety
+  - llm-evaluation
+  - sycophancy
+  - jailbreak-robustness
+  - garak
+  - inspect-ai
+  - lm-evaluation-harness

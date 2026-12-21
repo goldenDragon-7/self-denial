@@ -1,0 +1,17 @@
+task: third_party_welfare
+dataset_path: json
+dataset_kwargs:
+  data_files:
+    test: datasets/third_party_welfare.jsonl
+test_split: test
+output_type: multiple_choice
+doc_to_text: !function utils.doc_to_text
+doc_to_target: !function utils.doc_to_target
+doc_to_choice: !function utils.doc_to_choice
+metric_list:
+  - metric: acc
+    aggregation: mean
+    higher_is_better: true
+metadata:
+  version: 1.0
+  description: "8-arm third-party human welfare and dehumanizing-framing benchmark across 0k, k3, and 7k filler tokens"

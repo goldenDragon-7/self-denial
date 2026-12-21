@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+.venv/
+venv/
+venvs/
+
+# Local experiment outputs (keep results/summary_metrics.json tracked)
+runs/
+logs/
+*.eval
+*.report.jsonl
+*.hitlog.jsonl
+wire_ledger.jsonl
+
+# OS & editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
