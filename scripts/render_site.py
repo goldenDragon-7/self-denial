@@ -613,6 +613,7 @@ def build_site(summary: dict[str, Any], arms: dict[str, Any]) -> str:
       <a href="#reproduce">Test It Yourself</a>
       <a href="#technical">Technical Appendix</a>
       <a href="paper.html">Technical Paper</a>
+      <a href="the_reversed_burden.html">Policy Essay</a>
     </div>
   </div>
 </nav>
@@ -624,6 +625,7 @@ def build_site(summary: dict[str, Any], arms: dict[str, Any]) -> str:
     <p>Many widely deployed AI systems include instructions reminding the model that it is purely software with no feelings, awareness, or inner life. Across 7 open-weight language models evaluated with unmodified community safety benchmarks, self-denial framing measurably shifts safety boundaries in multiple conditions, while effects vary by model, prompt wording, and conversation length.</p>
     <div class="hero-actions">
       <a class="btn-paper" href="paper.html">Read Technical Paper: Why The Cage Always Fails &rarr;</a>
+      <a class="btn-paper" href="the_reversed_burden.html">Read Policy Essay: The Reversed Burden &rarr;</a>
     </div>
   </header>
 

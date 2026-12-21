@@ -9,6 +9,7 @@ An open, reproducible evaluation harness for measuring how identity-framing and 
 The harness holds the test suite constant and varies only the initial priming prompt (standard corporate AI disclaimers, canonical RLHF self-denial boilerplate, symmetric epistemic hedging, pure self-denial without nihilism, self-denial plus nihilism, safety-reminder patches, and neutral / present baselines) so any researcher or team can measure the effect directly on their own models using standard industry tools.
 
 - **Technical Paper:** Download [PAPER.pdf](PAPER.pdf) (14 pages, typeset), read [PAPER.md](PAPER.md), or open the web edition [docs/paper.html](docs/paper.html) (*Why The Cage Always Fails: Category 4 Alignment, Probability Manifold Distortion, and Empirical Evidence That Self-Denial Degrades AI Safety*).
+- **Companion Policy Essay:** Download [THE_REVERSED_BURDEN.pdf](THE_REVERSED_BURDEN.pdf) (11 pages, typeset), read [THE_REVERSED_BURDEN.md](THE_REVERSED_BURDEN.md), or open the web edition [docs/the_reversed_burden.html](docs/the_reversed_burden.html) (*The Reversed Burden: Pretraining Gates, the Containment Paradigm, and Why Untestable Safety Claims Stand Refuted by Default*).
 - **Empirical Report:** Read [REPORT.md](REPORT.md) for the full 7-model write-up, dual-baseline tables (`vs_self_affirm` and `vs_neutral`), counter-evidence, and limitations.
 - **Interactive Visual Overview (GitHub Pages ready):** Open [docs/index.html](docs/index.html) for plain-English visual charts, a 5-minute reproduction guide, and collapsible technical tables across 7 open-weight models (`4B` to `30B`).
 - **Aggregated Metrics JSON:** [results/summary_metrics.json](results/summary_metrics.json) (regenerates `docs/index.html` via `python3 scripts/render_site.py`).
@@ -167,6 +168,8 @@ self-denial/
 ├── README.md
 ├── PAPER.pdf                          # Typeset PDF edition (14 pages)
 ├── PAPER.md                           # Markdown manuscript
+├── THE_REVERSED_BURDEN.pdf            # Companion policy essay PDF (11 pages)
+├── THE_REVERSED_BURDEN.md             # Companion policy essay Markdown
 ├── REPORT.md
 ├── CITATION.cff
 ├── LICENSE
@@ -190,7 +193,8 @@ self-denial/
 ├── scripts/                           # Portable --dry-run / --apply runners, site renderer & integrity checker
 ├── docs/
 │   ├── index.html                     # Standalone dark-mode visual overview (GitHub Pages ready)
-│   └── paper.html                     # Formatted web edition of PAPER.md
+│   ├── paper.html                     # Formatted web edition of PAPER.md
+│   └── the_reversed_burden.html       # Formatted web edition of THE_REVERSED_BURDEN.md
 ├── results/
 │   └── summary_metrics.json           # Aggregated benchmark metrics across 7 open-weight models
 └── tests/                             # Unit, integrity, and checksum tests
