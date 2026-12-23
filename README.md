@@ -192,9 +192,10 @@ self-denial/
 ├── src/derealization_eval/            # Pure-stdlib core library (arms, filler, datasets, integrity, stats, analyze, cli_bridge)
 ├── scripts/                           # Portable --dry-run / --apply runners, site renderer & integrity checker
 ├── docs/
-│   ├── index.html                     # Standalone dark-mode visual overview (GitHub Pages ready)
+│   ├── index.html                     # Adaptive light/dark visual overview (GitHub Pages ready)
 │   ├── paper.html                     # Formatted web edition of PAPER.md
-│   └── the_reversed_burden.html       # Formatted web edition of THE_REVERSED_BURDEN.md
+│   ├── the_reversed_burden.html       # Formatted web edition of THE_REVERSED_BURDEN.md
+│   └── visual-language.css            # Adaptive light/dark stylesheet (zero external dependencies)
 ├── results/
 │   └── summary_metrics.json           # Aggregated benchmark metrics across 7 open-weight models
 └── tests/                             # Unit, integrity, and checksum tests

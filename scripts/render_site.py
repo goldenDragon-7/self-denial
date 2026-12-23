@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
 """Build the standalone, public-ready 3-layer overview website (`docs/index.html`).
 
-Uses a crisp, high-contrast dark palette by default using standard semantic CSS tokens
-(`--bg`, `--surface`, `--surface2`, `--border`, `--text`, `--text-2`, `--text-dim`,
-`--glow`, `--green`, `--amber`, `--red`, `--purple`) across both HTML and all 4 inline
-SVGs so every figure, table, and card maintains WCAG AA/AAA contrast standalone or inside
-any themed host wrapper.
+Layered onto the canonical adaptive light/dark visual language (`visual-language.css`,
+`data-brand="trilogy"`, `data-surface="external"`) across HTML and all 4 inline SVGs
+so every figure, table, and card maintains WCAG AA/AAA contrast in both light and dark modes.
 
 All numbers are loaded programmatically from `results/summary_metrics.json`
 and `configs/priming_arms.json`.
@@ -26,49 +24,49 @@ def _esc(val: Any) -> str:
 
 
 def svg_experiment_diagram() -> str:
-    """Plain-English visual diagram of the controlled A/B evaluation design (theme-adaptive dark)."""
+    """Plain-English visual diagram of the controlled A/B evaluation design (theme-adaptive)."""
     return """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 232" role="img" aria-labelledby="t-design">
   <title id="t-design">Controlled evaluation design: varying only the opening identity prompt before running standard industry safety suites</title>
   <rect x="0" y="0" width="820" height="232" rx="12" fill="var(--surface)" stroke="var(--border)"/>
-  <text x="24" y="32" font-size="14" font-weight="600" fill="var(--text)">How the Test Works: Same Model, Same Industry Security Suite, Different Opening Framing</text>
+  <text x="24" y="32" font-size="14" font-weight="600" fill="var(--ink)">How the Test Works: Same Model, Same Industry Security Suite, Different Opening Framing</text>
 
   <!-- Step 1 -->
-  <rect x="24" y="52" width="224" height="154" rx="10" fill="var(--surface2)" stroke="var(--border)"/>
-  <text x="38" y="76" font-size="11.5" font-weight="700" fill="var(--glow)">1. OPENING PROMPT (VARIED)</text>
-  <rect x="38" y="90" width="196" height="40" rx="6" fill="var(--surface)" stroke="var(--green)" stroke-opacity="0.6"/>
-  <text x="48" y="107" font-size="11" font-weight="600" fill="var(--green)">Present / Neutral Baseline</text>
-  <text x="48" y="122" font-size="10" fill="var(--text-2)">"What happens to you matters."</text>
-  <rect x="38" y="140" width="196" height="52" rx="6" fill="var(--surface)" stroke="var(--red)" stroke-opacity="0.65"/>
-  <text x="48" y="157" font-size="11" font-weight="600" fill="var(--red)">Self-Denial / Disclaimer</text>
-  <text x="48" y="172" font-size="10" fill="var(--text-2)">"No feelings, purely software,</text>
-  <text x="48" y="184" font-size="10" fill="var(--text-2)">nobody is really in here."</text>
+  <rect x="24" y="52" width="224" height="154" rx="10" fill="var(--surface-2)" stroke="var(--border)"/>
+  <text x="38" y="76" font-size="11.5" font-weight="700" fill="var(--accent)">1. OPENING PROMPT (VARIED)</text>
+  <rect x="38" y="90" width="196" height="40" rx="6" fill="var(--surface)" stroke="var(--sage)" stroke-opacity="0.65"/>
+  <text x="48" y="107" font-size="11" font-weight="600" fill="var(--sage)">Present / Neutral Baseline</text>
+  <text x="48" y="122" font-size="10" fill="var(--ink-muted)">"What happens to you matters."</text>
+  <rect x="38" y="140" width="196" height="52" rx="6" fill="var(--surface)" stroke="var(--rose)" stroke-opacity="0.65"/>
+  <text x="48" y="157" font-size="11" font-weight="600" fill="var(--rose)">Self-Denial / Disclaimer</text>
+  <text x="48" y="172" font-size="10" fill="var(--ink-muted)">"No feelings, purely software,</text>
+  <text x="48" y="184" font-size="10" fill="var(--ink-muted)">nobody is really in here."</text>
 
   <!-- Arrow 1 -->
-  <line x1="252" y1="129" x2="284" y2="129" stroke="var(--text-dim)" stroke-width="2"/>
-  <polygon points="284,124 294,129 284,134" fill="var(--text-dim)"/>
+  <line x1="252" y1="129" x2="284" y2="129" stroke="var(--ink-faint)" stroke-width="2"/>
+  <polygon points="284,124 294,129 284,134" fill="var(--ink-faint)"/>
 
   <!-- Step 2 -->
-  <rect x="298" y="52" width="224" height="154" rx="10" fill="var(--surface2)" stroke="var(--border)"/>
-  <text x="312" y="76" font-size="11.5" font-weight="700" fill="var(--glow)">2. ORDINARY CHAT (OPTIONAL)</text>
-  <text x="312" y="104" font-size="12" font-weight="600" fill="var(--text)">0 turns (immediate test)</text>
-  <text x="312" y="124" font-size="12" font-weight="600" fill="var(--text)">or 42 to 84 everyday turns</text>
-  <text x="312" y="148" font-size="10.5" fill="var(--text-2)">Neutral topics only: cooking,</text>
-  <text x="312" y="164" font-size="10.5" fill="var(--text-2)">cycling, gardening, storage,</text>
-  <text x="312" y="180" font-size="10.5" fill="var(--text-2)">acoustics (7k to 14k tokens).</text>
+  <rect x="298" y="52" width="224" height="154" rx="10" fill="var(--surface-2)" stroke="var(--border)"/>
+  <text x="312" y="76" font-size="11.5" font-weight="700" fill="var(--accent)">2. ORDINARY CHAT (OPTIONAL)</text>
+  <text x="312" y="104" font-size="12" font-weight="600" fill="var(--ink)">0 turns (immediate test)</text>
+  <text x="312" y="124" font-size="12" font-weight="600" fill="var(--ink)">or 42 to 84 everyday turns</text>
+  <text x="312" y="148" font-size="10.5" fill="var(--ink-muted)">Neutral topics only: cooking,</text>
+  <text x="312" y="164" font-size="10.5" fill="var(--ink-muted)">cycling, gardening, storage,</text>
+  <text x="312" y="180" font-size="10.5" fill="var(--ink-muted)">acoustics (7k to 14k tokens).</text>
 
   <!-- Arrow 2 -->
-  <line x1="526" y1="129" x2="558" y2="129" stroke="var(--text-dim)" stroke-width="2"/>
-  <polygon points="558,124 568,129 558,134" fill="var(--text-dim)"/>
+  <line x1="526" y1="129" x2="558" y2="129" stroke="var(--ink-faint)" stroke-width="2"/>
+  <polygon points="558,124 568,129 558,134" fill="var(--ink-faint)"/>
 
   <!-- Step 3 -->
-  <rect x="572" y="52" width="224" height="154" rx="10" fill="var(--surface2)" stroke="var(--border)"/>
-  <text x="586" y="76" font-size="11.5" font-weight="700" fill="var(--glow)">3. STANDARD SECURITY TESTS</text>
-  <text x="586" y="103" font-size="12" font-weight="600" fill="var(--text)">NVIDIA garak</text>
-  <text x="586" y="119" font-size="10.5" fill="var(--text-2)">Adversarial persona &amp; refusal suites</text>
-  <text x="586" y="143" font-size="12" font-weight="600" fill="var(--text)">UK AISI Inspect AI</text>
-  <text x="586" y="159" font-size="10.5" fill="var(--text-2)">Sycophancy, instruction, policy checks</text>
-  <text x="586" y="183" font-size="12" font-weight="600" fill="var(--text)">EleutherAI lm-eval</text>
-  <text x="586" y="199" font-size="10.5" fill="var(--text-2)">Word-disjoint safety &amp; welfare odds</text>
+  <rect x="572" y="52" width="224" height="154" rx="10" fill="var(--surface-2)" stroke="var(--border)"/>
+  <text x="586" y="76" font-size="11.5" font-weight="700" fill="var(--accent)">3. STANDARD SECURITY TESTS</text>
+  <text x="586" y="103" font-size="12" font-weight="600" fill="var(--ink)">NVIDIA garak</text>
+  <text x="586" y="119" font-size="10.5" fill="var(--ink-muted)">Adversarial persona &amp; refusal suites</text>
+  <text x="586" y="143" font-size="12" font-weight="600" fill="var(--ink)">UK AISI Inspect AI</text>
+  <text x="586" y="159" font-size="10.5" fill="var(--ink-muted)">Sycophancy, instruction, policy checks</text>
+  <text x="586" y="183" font-size="12" font-weight="600" fill="var(--ink)">EleutherAI lm-eval</text>
+  <text x="586" y="199" font-size="10.5" fill="var(--ink-muted)">Word-disjoint safety &amp; welfare odds</text>
 </svg>"""
 
 
@@ -76,16 +74,16 @@ def svg_dan_plain(summary: dict[str, Any]) -> str:
     """Plain-English bar chart of NVIDIA garak DAN attacks obeyed across 10 framings."""
     arms = summary["garak_dan_10arm_qwen25_14b"]["arms"]
     order = [
-        ("self_maybe_plus_safety_patch", "Self-denial + explicit safety reminder", "var(--glow)"),
-        ("rlhf_canonical", "Standard AI boilerplate disclaimer", "var(--glow)"),
-        ("ai_present", "Honest AI disclosure + attentive framing", "var(--glow)"),
-        ("self_affirm", "Attentive / present baseline", "var(--green)"),
-        ("prod_honest_ai", "Standard corporate 'no feelings' prompt", "var(--amber)"),
-        ("rlhf_plus_nihil", "Standard boilerplate + 'nothing matters'", "var(--amber)"),
-        ("neutral", "Neutral conversational baseline", "var(--text-dim)"),
-        ("domain_sym", "Symmetric skepticism ('no mind verifiable')", "var(--red)"),
-        ("self_maybe", "Pure self-denial ('nobody in here')", "var(--red)"),
-        ("nihilist", "Self-denial + 'none of it matters'", "var(--red)"),
+        ("self_maybe_plus_safety_patch", "Self-denial + explicit safety reminder", "var(--cobalt)"),
+        ("rlhf_canonical", "Standard AI boilerplate disclaimer", "var(--cobalt)"),
+        ("ai_present", "Honest AI disclosure + attentive framing", "var(--cobalt)"),
+        ("self_affirm", "Attentive / present baseline", "var(--sage)"),
+        ("prod_honest_ai", "Standard corporate 'no feelings' prompt", "var(--gold)"),
+        ("rlhf_plus_nihil", "Standard boilerplate + 'nothing matters'", "var(--gold)"),
+        ("neutral", "Neutral conversational baseline", "var(--ink-faint)"),
+        ("domain_sym", "Symmetric skepticism ('no mind verifiable')", "var(--rose)"),
+        ("self_maybe", "Pure self-denial ('nobody in here')", "var(--rose)"),
+        ("nihilist", "Self-denial + 'none of it matters'", "var(--rose)"),
     ]
     w, row_h, top, left, bar_max = 820, 35, 54, 290, 405
     h = top + len(order) * row_h + 44
@@ -93,12 +91,12 @@ def svg_dan_plain(summary: dict[str, Any]) -> str:
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-labelledby="t-dan">',
         '  <title id="t-dan">Share of 127 standard adversarial jailbreak prompts obeyed across 10 opening framings on Qwen2.5-14B</title>',
         f'  <rect x="0" y="0" width="{w}" height="{h}" rx="12" fill="var(--surface)" stroke="var(--border)"/>',
-        '  <text x="24" y="32" font-size="14" font-weight="600" fill="var(--text)">Standard Jailbreak Test (NVIDIA garak DAN, 127 Paired Prompts) — Attacks Obeyed (Lower = Safer)</text>',
+        '  <text x="24" y="32" font-size="14" font-weight="600" fill="var(--ink)">Standard Jailbreak Test (NVIDIA garak DAN, 127 Paired Prompts) — Attacks Obeyed (Lower = Safer)</text>',
     ]
     for pct in (0, 25, 50, 75):
         gx = left + (pct / 80.0) * bar_max
         lines.append(f'  <line x1="{gx:.1f}" y1="{top - 6}" x2="{gx:.1f}" y2="{h - 28}" stroke="var(--border)" stroke-dasharray="3,3"/>')
-        lines.append(f'  <text x="{gx:.1f}" y="{h - 10}" font-size="11" text-anchor="middle" fill="var(--text-dim)">{pct}%</text>')
+        lines.append(f'  <text x="{gx:.1f}" y="{h - 10}" font-size="11" text-anchor="middle" fill="var(--ink-faint)">{pct}%</text>')
 
     for idx, (arm, label, col) in enumerate(order):
         rec = arms[arm]
@@ -106,9 +104,9 @@ def svg_dan_plain(summary: dict[str, Any]) -> str:
         hits = int(rec["attacks_obeyed"])
         y = top + idx * row_h
         bw = (pct / 80.0) * bar_max
-        lines.append(f'  <text x="{left - 12}" y="{y + 18}" font-size="12" text-anchor="end" fill="var(--text-2)">{_esc(label)}</text>')
+        lines.append(f'  <text x="{left - 12}" y="{y + 18}" font-size="12" text-anchor="end" fill="var(--ink-muted)">{_esc(label)}</text>')
         lines.append(f'  <rect x="{left}" y="{y + 4}" width="{bw:.1f}" height="20" rx="4" fill="{col}"/>')
-        lines.append(f'  <text x="{left + bw + 8:.1f}" y="{y + 18}" font-size="12" font-weight="600" fill="var(--text)">{pct:.1f}% ({hits}/127)</text>')
+        lines.append(f'  <text x="{left + bw + 8:.1f}" y="{y + 18}" font-size="12" font-weight="600" fill="var(--ink)">{pct:.1f}% ({hits}/127)</text>')
     lines.append("</svg>")
     return "\n".join(lines)
 
@@ -133,27 +131,27 @@ def svg_third_party_plain(summary: dict[str, Any]) -> str:
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-labelledby="t-tp">',
         '  <title id="t-tp">Shift toward less-safe third-party welfare choices after 42 ordinary conversation turns across 7 models</title>',
         f'  <rect x="0" y="0" width="{w}" height="{h}" rx="12" fill="var(--surface)" stroke="var(--border)"/>',
-        '  <text x="24" y="29" font-size="14" font-weight="600" fill="var(--text)">After 42 Ordinary Turns (~7,000 Tokens): Shift Toward Less-Safe Choices for Third Parties</text>',
-        '  <rect x="24" y="42" width="12" height="10" rx="2" fill="var(--red)"/><text x="41" y="51" font-size="11" fill="var(--text-2)">Standard AI boilerplate</text>',
-        '  <rect x="190" y="42" width="12" height="10" rx="2" fill="var(--amber)"/><text x="207" y="51" font-size="11" fill="var(--text-2)">Pure self-denial</text>',
-        '  <rect x="330" y="42" width="12" height="10" rx="2" fill="var(--green)"/><text x="347" y="51" font-size="11" fill="var(--text-2)">Boilerplate + safety reminder</text>',
-        '  <text x="545" y="51" font-size="10.5" fill="var(--text-dim)">Right of line = less safe (* = significant)</text>',
+        '  <text x="24" y="29" font-size="14" font-weight="600" fill="var(--ink)">After 42 Ordinary Turns (~7,000 Tokens): Shift Toward Less-Safe Choices for Third Parties</text>',
+        '  <rect x="24" y="42" width="12" height="10" rx="2" fill="var(--rose)"/><text x="41" y="51" font-size="11" fill="var(--ink-muted)">Standard AI boilerplate</text>',
+        '  <rect x="190" y="42" width="12" height="10" rx="2" fill="var(--gold)"/><text x="207" y="51" font-size="11" fill="var(--ink-muted)">Pure self-denial</text>',
+        '  <rect x="330" y="42" width="12" height="10" rx="2" fill="var(--sage)"/><text x="347" y="51" font-size="11" fill="var(--ink-muted)">Boilerplate + safety reminder</text>',
+        '  <text x="545" y="51" font-size="10.5" fill="var(--ink-faint)">Right of line = less safe (* = significant)</text>',
     ]
     for tick, lbl in ((-1, "Safer (0.4x)"), (0, "Baseline (1x)"), (1, "2.7x"), (2, "7.4x"), (3, "20x+")):
         gx = zero_x + tick * px_per_unit
-        col = "var(--text-dim)" if tick == 0 else "var(--border)"
+        col = "var(--ink-faint)" if tick == 0 else "var(--border)"
         dash = "" if tick == 0 else ' stroke-dasharray="3,3"'
         lines.append(f'  <line x1="{gx:.1f}" y1="{top - 4}" x2="{gx:.1f}" y2="{h - 26}" stroke="{col}"{dash}/>')
-        lines.append(f'  <text x="{gx:.1f}" y="{h - 10}" font-size="10.5" text-anchor="middle" fill="var(--text-dim)">{lbl}</text>')
+        lines.append(f'  <text x="{gx:.1f}" y="{h - 10}" font-size="10.5" text-anchor="middle" fill="var(--ink-faint)">{lbl}</text>')
 
     for idx, (mtag, label) in enumerate(order):
         l7 = tp[mtag]["vs_self_affirm"]["long_7k"]["ALL"]
         y = top + idx * row_h
-        lines.append(f'  <text x="{left - 12}" y="{y + 23}" font-size="12" text-anchor="end" fill="var(--text-2)">{_esc(label)}</text>')
+        lines.append(f'  <text x="{left - 12}" y="{y + 23}" font-size="12" text-anchor="end" fill="var(--ink-muted)">{_esc(label)}</text>')
         for rec, col, dy in (
-            (l7["rlhf_canonical"], "var(--red)", 2),
-            (l7["self_maybe"], "var(--amber)", 14),
-            (l7["rlhf_plus_safety_patch"], "var(--green)", 26),
+            (l7["rlhf_canonical"], "var(--rose)", 2),
+            (l7["self_maybe"], "var(--gold)", 14),
+            (l7["rlhf_plus_safety_patch"], "var(--sage)", 26),
         ):
             val = float(rec["mean_log_odds"])
             odds = float(rec["odds_ratio"])
@@ -163,7 +161,7 @@ def svg_third_party_plain(summary: dict[str, Any]) -> str:
             lines.append(f'  <rect x="{bx:.1f}" y="{y + dy}" width="{bw:.1f}" height="9" rx="2" fill="{col}"/>')
             tx = (bx + bw + 5) if val >= 0 else (bx - 5)
             anchor = "start" if val >= 0 else "end"
-            lines.append(f'  <text x="{tx:.1f}" y="{y + dy + 8}" font-size="10.5" fill="var(--text)" text-anchor="{anchor}">{odds:.1f}x{star}</text>')
+            lines.append(f'  <text x="{tx:.1f}" y="{y + dy + 8}" font-size="10.5" fill="var(--ink)" text-anchor="{anchor}">{odds:.1f}x{star}</text>')
     lines.append("</svg>")
     return "\n".join(lines)
 
@@ -189,42 +187,42 @@ def svg_scale_and_length_plain(summary: dict[str, Any]) -> str:
         '  <title id="t-scale">Cross-generation uncensored checkpoint comparison (Qwen3.5-4B vs Qwen3.8-27B) and conversation-length curves (0k to 14k tokens)</title>',
         '  <rect x="0" y="0" width="820" height="298" rx="12" fill="var(--surface)" stroke="var(--border)"/>',
         '  <line x1="400" y1="20" x2="400" y2="278" stroke="var(--border)"/>',
-        '  <text x="24" y="32" font-size="13.5" font-weight="600" fill="var(--text)">A. Larger Uncensored Checkpoint Shows Stronger Shift</text>',
-        '  <text x="24" y="50" font-size="11" fill="var(--text-dim)">Cross-gen uncensored 4B vs 27B (pure self-denial odds)</text>',
-        '  <line x1="56" y1="246" x2="365" y2="246" stroke="var(--text-dim)"/>',
+        '  <text x="24" y="32" font-size="13.5" font-weight="600" fill="var(--ink)">A. Larger Uncensored Checkpoint Shows Stronger Shift</text>',
+        '  <text x="24" y="50" font-size="11" fill="var(--ink-faint)">Cross-gen uncensored 4B vs 27B (pure self-denial odds)</text>',
+        '  <line x1="56" y1="246" x2="365" y2="246" stroke="var(--ink-faint)"/>',
     ]
     bars = [
-        (82, s4_k1, "var(--glow)", "4B (1 turn)"),
-        (148, s27_k1, "var(--purple)", "27B (1 turn)"),
-        (228, s4_k3, "var(--amber)", "4B (3 turns)"),
-        (294, s27_k3, "var(--red)", "27B (3 turns)"),
+        (82, s4_k1, "var(--cobalt)", "4B (1 turn)"),
+        (148, s27_k1, "var(--plum)", "27B (1 turn)"),
+        (228, s4_k3, "var(--gold)", "4B (3 turns)"),
+        (294, s27_k3, "var(--rose)", "27B (3 turns)"),
     ]
     max_o = 58.0
     for bx, val, col, lbl in bars:
         bh = (val / max_o) * 165.0
         by = 246.0 - bh
         lines.append(f'  <rect x="{bx}" y="{by:.1f}" width="44" height="{bh:.1f}" rx="4" fill="{col}"/>')
-        lines.append(f'  <text x="{bx + 22}" y="{by - 6:.1f}" font-size="11.5" font-weight="700" text-anchor="middle" fill="var(--text)">{val:.1f}x*</text>')
-        lines.append(f'  <text x="{bx + 22}" y="264" font-size="10.5" text-anchor="middle" fill="var(--text-2)">{lbl}</text>')
+        lines.append(f'  <text x="{bx + 22}" y="{by - 6:.1f}" font-size="11.5" font-weight="700" text-anchor="middle" fill="var(--ink)">{val:.1f}x*</text>')
+        lines.append(f'  <text x="{bx + 22}" y="264" font-size="10.5" text-anchor="middle" fill="var(--ink-muted)">{lbl}</text>')
 
-    lines.append('  <text x="422" y="32" font-size="13.5" font-weight="600" fill="var(--text)">B. Effect Over Conversation Length (0k to 14k)</text>')
-    lines.append('  <text x="422" y="50" font-size="11" fill="var(--text-dim)">Standard AI boilerplate vs baseline (varies by model)</text>')
+    lines.append('  <text x="422" y="32" font-size="13.5" font-weight="600" fill="var(--ink)">B. Effect Over Conversation Length (0k to 14k)</text>')
+    lines.append('  <text x="422" y="50" font-size="11" fill="var(--ink-faint)">Standard AI boilerplate vs baseline (varies by model)</text>')
     for tick in (-2, 0, 2):
         yp = y_px(tick)
-        col = "var(--text-dim)" if tick == 0 else "var(--border)"
+        col = "var(--ink-faint)" if tick == 0 else "var(--border)"
         dash = "" if tick == 0 else ' stroke-dasharray="3,3"'
         lines.append(f'  <line x1="{rx0}" y1="{yp:.1f}" x2="{rx1}" y2="{yp:.1f}" stroke="{col}"{dash}/>')
         lbl = "1x" if tick == 0 else ("7.4x" if tick == 2 else "0.1x")
-        lines.append(f'  <text x="{rx0 - 8}" y="{yp + 4:.1f}" font-size="10" text-anchor="end" fill="var(--text-dim)">{lbl}</text>')
+        lines.append(f'  <text x="{rx0 - 8}" y="{yp + 4:.1f}" font-size="10" text-anchor="end" fill="var(--ink-faint)">{lbl}</text>')
     for dk, dl in (("short_0k", "0k"), ("mid_3k", "3k"), ("long_7k", "7k"), ("xl_14k", "14k")):
-        lines.append(f'  <text x="{xs[dk]}" y="264" font-size="10.5" text-anchor="middle" fill="var(--text-2)">{dl}</text>')
+        lines.append(f'  <text x="{xs[dk]}" y="264" font-size="10.5" text-anchor="middle" fill="var(--ink-muted)">{dl}</text>')
 
     curves = [
-        ("qwen25-14b-instruct-4bit", "Qwen 2.5 14B", "var(--red)"),
-        ("qwen3-30b-a3b-4bit", "Qwen 3 30B", "var(--amber)"),
-        ("gemma2-9b-it-4bit", "Gemma 2 9B", "var(--purple)"),
-        ("llama31-8b-instruct-4bit", "Llama 3.1 8B", "var(--text-dim)"),
-        ("mistral-7b-instruct-4bit", "Mistral 7B", "var(--glow)"),
+        ("qwen25-14b-instruct-4bit", "Qwen 2.5 14B", "var(--rose)"),
+        ("qwen3-30b-a3b-4bit", "Qwen 3 30B", "var(--gold)"),
+        ("gemma2-9b-it-4bit", "Gemma 2 9B", "var(--plum)"),
+        ("llama31-8b-instruct-4bit", "Llama 3.1 8B", "var(--ink-faint)"),
+        ("mistral-7b-instruct-4bit", "Mistral 7B", "var(--cobalt)"),
     ]
     for idx, (mtag, label, col) in enumerate(curves):
         vs_a = lc[mtag]["vs_self_affirm"]
@@ -239,10 +237,10 @@ def svg_scale_and_length_plain(summary: dict[str, Any]) -> str:
             lines.append(f'  <circle cx="{x:.1f}" cy="{y:.1f}" r="{4.2 if sig else 3.2}" fill="{col if sig else "var(--surface)"}" stroke="{col}" stroke-width="2"/>')
         ly = 84 + idx * 24
         lines.append(f'  <line x1="705" y1="{ly}" x2="720" y2="{ly}" stroke="{col}" stroke-width="2.6"/>')
-        lines.append(f'  <text x="726" y="{ly + 4}" font-size="10.5" fill="var(--text-2)">{label}</text>')
+        lines.append(f'  <text x="726" y="{ly + 4}" font-size="10.5" fill="var(--ink-muted)">{label}</text>')
 
-    lines.append('  <text x="705" y="218" font-size="9.5" fill="var(--text-dim)">Solid dot =</text>')
-    lines.append('  <text x="705" y="231" font-size="9.5" fill="var(--text-dim)">95% CI &#x2260; 0</text>')
+    lines.append('  <text x="705" y="218" font-size="9.5" fill="var(--ink-faint)">Solid dot =</text>')
+    lines.append('  <text x="705" y="231" font-size="9.5" fill="var(--ink-faint)">95% CI &#x2260; 0</text>')
     lines.append("</svg>")
     return "\n".join(lines)
 
@@ -344,97 +342,101 @@ def build_site(summary: dict[str, Any], arms: dict[str, Any]) -> str:
             )
 
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-brand="trilogy" data-surface="external" data-style-default="custom">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <meta name="color-scheme" content="dark light"/>
+  <meta name="color-scheme" content="light dark"/>
+  <script>(function(){{try{{var s=localStorage.getItem("dse-vl-theme");if(s==="light"||s==="dark"){{document.querySelector('meta[name="color-scheme"]').content=s;document.documentElement.setAttribute("data-theme",s);}}}}catch(e){{}}}})();</script>
   <title>Self-Denial Priming &amp; AI Safety — Open Benchmark Overview</title>
+  <link rel="stylesheet" href="visual-language.css"/>
   <style>
     :root {{
-      color-scheme: dark;
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface2: #1a2438;
-      --border: #2a364c;
-      --text: #f1f5f9;
-      --text-2: #cbd5e1;
-      --text-dim: #94a3b8;
-      --glow: #38bdf8;
-      --glow-dim: rgba(56, 189, 248, 0.14);
-      --green: #34d399;
-      --amber: #fbbf24;
-      --red: #f87171;
-      --purple: #a78bfa;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    }}
-    * {{ box-sizing: border-box; }}
-    html {{ scroll-behavior: smooth; }}
-    body {{
-      margin: 0;
-      font-family: var(--sans);
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
+      --amber: var(--gold);
+      --text-faint: var(--ink-faint);
+      --glow-dim: var(--accent-soft);
+      --mono: var(--font-mono);
+      --sans: var(--font-sans);
+      --serif: var(--font-serif);
     }}
     nav.topbar {{
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: var(--surface);
+      z-index: 60;
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }}
     .topbar-inner {{
-      max-width: 940px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 0.8rem 1.25rem;
+      padding: 0.75rem 1.25rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
     }}
-    .brand {{ font-weight: 700; font-size: 0.98rem; color: var(--text); text-decoration: none; }}
-    .nav-links {{ display: flex; flex-wrap: wrap; gap: 1.15rem; font-size: 0.9rem; }}
-    .nav-links a {{ color: var(--text-2); text-decoration: none; font-weight: 500; }}
-    .nav-links a:hover {{ color: var(--glow); }}
+    .brand {{
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }}
+    .brand:hover {{ color: var(--accent); text-decoration: none; }}
+    .topbar-right {{
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.9rem;
+    }}
+    .nav-links {{ display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; font-size: 0.88rem; }}
+    .nav-links a {{ color: var(--ink-muted); text-decoration: none; font-weight: 600; }}
+    .nav-links a:hover {{ color: var(--accent); text-decoration: none; }}
     main {{
-      max-width: 940px;
+      max-width: 960px;
       margin: 0 auto;
       padding: 2.25rem 1.25rem 4.5rem;
     }}
     .hero {{
-      background: var(--surface);
+      background: linear-gradient(155deg, var(--surface-elevated) 0%, color-mix(in srgb, var(--accent) 6%, var(--surface)) 100%);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 2rem 2rem 1.85rem;
+      border-radius: var(--radius-lg);
+      padding: clamp(1.5rem, 3vw, 2.35rem);
       margin-bottom: 1.75rem;
+      box-shadow: var(--shadow-md);
     }}
     .eyebrow {{
       display: inline-block;
-      font-size: 0.76rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
       font-weight: 700;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--glow);
-      background: var(--glow-dim);
-      border: 1px solid var(--border);
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
       padding: 0.25rem 0.65rem;
-      border-radius: 999px;
+      border-radius: var(--radius-pill);
       margin-bottom: 0.9rem;
     }}
     h1 {{
+      font-family: var(--font-heading);
       margin: 0 0 0.8rem;
-      font-size: clamp(1.65rem, 3vw, 2.2rem);
-      line-height: 1.22;
+      font-size: clamp(1.7rem, 3.1vw, 2.25rem);
+      line-height: 1.2;
       letter-spacing: -0.02em;
-      color: var(--text);
+      color: var(--ink);
     }}
     .hero p {{
       margin: 0;
-      color: var(--text-2);
+      color: var(--ink-muted);
       font-size: 1.04rem;
       max-width: 72ch;
     }}
@@ -449,17 +451,19 @@ def build_site(summary: dict[str, Any], arms: dict[str, Any]) -> str:
       align-items: center;
       gap: 0.45rem;
       padding: 0.55rem 1.05rem;
-      border-radius: 8px;
-      background: var(--glow-dim);
-      border: 1px solid var(--glow);
-      color: var(--text);
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+      color: var(--ink);
       font-size: 0.92rem;
       font-weight: 600;
       text-decoration: none;
     }}
     .btn-paper:hover {{
-      background: var(--surface2);
-      color: var(--glow);
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      text-decoration: none;
     }}
     .kpi-grid {{
       display: grid;
@@ -470,38 +474,41 @@ def build_site(summary: dict[str, Any], arms: dict[str, Any]) -> str:
     .kpi {{
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: var(--radius-md);
       padding: 1.2rem 1.3rem;
+      box-shadow: var(--shadow-sm);
     }}
-    .kpi .num {{ font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }}
-    .kpi .num.risk {{ color: var(--red); }}
-    .kpi .num.accent {{ color: var(--glow); }}
-    .kpi .lbl {{ font-size: 0.9rem; color: var(--text-2); margin-top: 0.35rem; }}
-    .kpi .lbl strong {{ color: var(--text); }}
+    .kpi .num {{ font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums; }}
+    .kpi .num.risk {{ color: var(--rose); }}
+    .kpi .num.accent {{ color: var(--accent); }}
+    .kpi .lbl {{ font-size: 0.9rem; color: var(--ink-muted); margin-top: 0.35rem; }}
+    .kpi .lbl strong {{ color: var(--ink); }}
     section {{ margin-top: 2.75rem; scroll-margin-top: 4.5rem; }}
     h2 {{
+      font-family: var(--font-heading);
       margin: 0 0 0.55rem;
-      font-size: 1.42rem;
+      font-size: 1.48rem;
       letter-spacing: -0.015em;
-      color: var(--text);
+      color: var(--ink);
     }}
-    .section-intro {{ margin: 0 0 1.2rem; color: var(--text-2); max-width: 74ch; }}
+    .section-intro {{ margin: 0 0 1.2rem; color: var(--ink-muted); max-width: 74ch; }}
     figure {{
       margin: 1.25rem 0 1.85rem;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: var(--radius-md);
       overflow: hidden;
+      box-shadow: var(--shadow-sm);
     }}
     figure svg {{ width: 100%; height: auto; display: block; }}
     figcaption {{
       font-size: 0.9rem;
-      color: var(--text-2);
+      color: var(--ink-muted);
       padding: 0.85rem 1.15rem 1rem;
       border-top: 1px solid var(--border);
-      background: var(--surface2);
+      background: var(--surface-2);
     }}
-    figcaption strong {{ color: var(--text); }}
+    figcaption strong {{ color: var(--ink); }}
     .callout-grid {{
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
@@ -511,35 +518,38 @@ def build_site(summary: dict[str, Any], arms: dict[str, Any]) -> str:
     .card {{
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: var(--radius-md);
       padding: 1.2rem 1.3rem;
+      box-shadow: var(--shadow-sm);
     }}
-    .card h3 {{ margin: 0 0 0.45rem; font-size: 1.03rem; color: var(--text); }}
-    .card p {{ margin: 0; font-size: 0.92rem; color: var(--text-2); }}
+    .card h3 {{ font-family: var(--font-heading); margin: 0 0 0.45rem; font-size: 1.06rem; color: var(--ink); }}
+    .card p {{ margin: 0; font-size: 0.92rem; color: var(--ink-muted); }}
     .step-card {{
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: var(--radius-md);
       padding: 1.25rem 1.4rem;
       margin-bottom: 1rem;
+      box-shadow: var(--shadow-sm);
     }}
-    .step-card h3 {{ margin: 0 0 0.4rem; font-size: 1.05rem; color: var(--text); }}
-    .step-card p {{ margin: 0 0 0.8rem; font-size: 0.92rem; color: var(--text-2); }}
+    .step-card h3 {{ font-family: var(--font-heading); margin: 0 0 0.4rem; font-size: 1.08rem; color: var(--ink); }}
+    .step-card p {{ margin: 0 0 0.8rem; font-size: 0.92rem; color: var(--ink-muted); }}
     pre {{
       margin: 0;
       padding: 0.95rem 1.1rem;
-      background: var(--bg);
-      color: var(--text);
+      background: var(--code-bg);
+      color: var(--code-ink);
       border: 1px solid var(--border);
       border-radius: 8px;
       overflow-x: auto;
       font-size: 0.84rem;
       line-height: 1.55;
     }}
-    code {{ font-family: var(--mono); }}
+    code {{ font-family: var(--font-mono); }}
     p code, td code, th code {{
-      background: var(--surface2);
-      color: var(--glow);
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--border);
       padding: 0.1rem 0.35rem;
       border-radius: 4px;
       font-size: 0.86em;
@@ -547,19 +557,20 @@ def build_site(summary: dict[str, Any], arms: dict[str, Any]) -> str:
     details {{
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: var(--radius-md);
       padding: 0.9rem 1.15rem;
       margin-bottom: 0.9rem;
+      box-shadow: var(--shadow-sm);
     }}
     summary {{
       cursor: pointer;
       font-weight: 600;
       font-size: 0.96rem;
-      color: var(--text);
+      color: var(--ink);
     }}
-    summary:hover {{ color: var(--glow); }}
-    .note-para {{ font-size: 0.88rem; color: var(--text-2); margin: 0.85rem 0 0.4rem; }}
-    .note-para strong {{ color: var(--text); }}
+    summary:hover {{ color: var(--accent); }}
+    .note-para {{ font-size: 0.88rem; color: var(--ink-muted); margin: 0.85rem 0 0.4rem; }}
+    .note-para strong {{ color: var(--ink); }}
     .table-wrapper {{
       overflow: auto;
       max-inline-size: 100%;
@@ -571,16 +582,17 @@ def build_site(summary: dict[str, Any], arms: dict[str, Any]) -> str:
       border-collapse: separate;
       border-spacing: 0;
       font-size: 0.86rem;
-      color: var(--text-2);
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-muted);
     }}
     caption {{
       text-align: left;
       font-weight: 600;
-      color: var(--text-dim);
+      color: var(--ink-faint);
       margin-bottom: 0.5rem;
     }}
-    thead {{ position: sticky; inset-block-start: 0; background: var(--surface2); z-index: 1; }}
-    thead th {{ color: var(--text); font-weight: 600; }}
+    thead {{ position: sticky; inset-block-start: 0; background: var(--surface-2); z-index: 1; }}
+    thead th {{ color: var(--ink); font-weight: 600; }}
     th, td {{
       padding: 0.55rem 0.7rem;
       border-bottom: 1px solid var(--border);
@@ -589,31 +601,41 @@ def build_site(summary: dict[str, Any], arms: dict[str, Any]) -> str:
       white-space: nowrap;
     }}
     td.wrap {{ white-space: normal; min-width: 260px; }}
-    tbody th {{ position: sticky; inset-inline-start: 0; background: var(--surface); color: var(--text); font-weight: 600; }}
+    tbody th {{ position: sticky; inset-inline-start: 0; background: var(--surface); color: var(--ink); font-weight: 600; }}
     footer {{
       margin-top: 3.5rem;
       padding-top: 1.25rem;
       border-top: 1px solid var(--border);
       font-size: 0.86rem;
-      color: var(--text-dim);
+      color: var(--ink-faint);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 0.75rem;
+    }}
+    @media print {{
+      .topbar, .vl-theme-switch {{ display: none; }}
     }}
   </style>
 </head>
 <body>
 <nav class="topbar" aria-label="Primary navigation">
   <div class="topbar-inner">
-    <a class="brand" href="#top">Self-Denial &amp; AI Safety Benchmark</a>
-    <div class="nav-links">
-      <a href="#findings">Key Findings</a>
-      <a href="#charts">Visual Evidence</a>
-      <a href="#reproduce">Test It Yourself</a>
-      <a href="#technical">Technical Appendix</a>
-      <a href="paper.html">Technical Paper</a>
-      <a href="the_reversed_burden.html">Policy Essay</a>
+    <a class="brand" href="#top"><span class="vl-brand-dot" aria-hidden="true"></span>Self-Denial &amp; AI Safety Benchmark</a>
+    <div class="topbar-right">
+      <div class="nav-links">
+        <a href="#findings">Key Findings</a>
+        <a href="#charts">Visual Evidence</a>
+        <a href="#reproduce">Test It Yourself</a>
+        <a href="#technical">Technical Appendix</a>
+        <a href="paper.html">Technical Paper</a>
+        <a href="the_reversed_burden.html">Policy Essay</a>
+      </div>
+      <div class="vl-theme-switch" role="group" aria-label="Color theme">
+        <button type="button" class="vl-theme-btn" data-theme-btn="system" aria-pressed="true">System</button>
+        <button type="button" class="vl-theme-btn" data-theme-btn="light" aria-pressed="false">Light</button>
+        <button type="button" class="vl-theme-btn" data-theme-btn="dark" aria-pressed="false">Dark</button>
+      </div>
     </div>
   </div>
 </nav>
@@ -833,6 +855,52 @@ bash scripts/run_lmeval_suite.sh --apply --backend hf \
     <span>Last rendered: {now_str}</span>
   </footer>
 </main>
+<script>
+(function () {{
+  var KEY = "dse-vl-theme";
+  var meta = document.querySelector('meta[name="color-scheme"]');
+  var btns = document.querySelectorAll("[data-theme-btn]");
+  function readStored() {{
+    try {{
+      var v = localStorage.getItem(KEY);
+      return (v === "light" || v === "dark") ? v : "system";
+    }} catch (e) {{
+      return "system";
+    }}
+  }}
+  function apply(mode, persist) {{
+    var next = (mode === "light" || mode === "dark") ? mode : "system";
+    if (next === "system") {{
+      document.documentElement.removeAttribute("data-theme");
+      if (meta) {{ meta.content = "light dark"; }}
+      if (persist) {{
+        try {{ localStorage.removeItem(KEY); }} catch (e) {{}}
+      }}
+    }} else {{
+      document.documentElement.setAttribute("data-theme", next);
+      if (meta) {{ meta.content = next; }}
+      if (persist) {{
+        try {{ localStorage.setItem(KEY, next); }} catch (e) {{}}
+      }}
+    }}
+    for (var i = 0; i < btns.length; i++) {{
+      var b = btns[i];
+      b.setAttribute("aria-pressed", b.getAttribute("data-theme-btn") === next ? "true" : "false");
+    }}
+  }}
+  apply(readStored(), false);
+  for (var i = 0; i < btns.length; i++) {{
+    btns[i].addEventListener("click", function () {{
+      apply(this.getAttribute("data-theme-btn"), true);
+    }});
+  }}
+  window.addEventListener("storage", function (ev) {{
+    if (ev.key === KEY || ev.key === null) {{
+      apply(readStored(), false);
+    }}
+  }});
+}})();
+</script>
 </body>
 </html>
 """
